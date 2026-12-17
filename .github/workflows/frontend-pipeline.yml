@@ -1,0 +1,13 @@
+name: frontend-pipeline
+run-name: CI/CD(frontend) was activated by ${{ github.actor }}
+
+#stub
+on:
+  workflow_call:
+
+jobs:
+  stub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: stub
+        run: echo "Frontend CI is not implemented yet"

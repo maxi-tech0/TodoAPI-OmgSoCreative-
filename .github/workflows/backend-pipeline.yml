@@ -1,11 +1,8 @@
-name: pipeline
-run-name: CI/CD was activated by ${{ github.actor }}
+name: backend-pipeline
+run-name: CI/CD(backend) was activated by ${{ github.actor }}
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_call:
  
 permissions:
     contents: read
@@ -16,6 +13,9 @@ env:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    defaults:
+        run:
+            working-directory: ./backend
     steps:
         - name: Get proj from repo
           uses: actions/checkout@v4
@@ -33,6 +33,9 @@ jobs:
   
   docker-stage:
     needs: build-and-test
+    defaults:
+        run:
+            working-directory: ./backend
     runs-on: ubuntu-latest
     steps:
         - name: Get proj from repo
@@ -44,8 +47,8 @@ jobs:
         - name: Build docker image
           uses: docker/build-push-action@v6
           with: 
-            context: .
-            file: ./Dockerfile
+            context: ./backend
+            file: ./backend/Dockerfile
             load: true
             tags: ${{ env.IMAGE_NAME }}:${{env.IMAGE_TAG}}
             cache-from: type=gha
@@ -70,7 +73,9 @@ jobs:
     needs: docker-stage
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    
+    defaults:
+        run:
+            working-directory: ./backend
     permissions:
         contents: read
         packages: write
@@ -101,14 +106,17 @@ jobs:
         - name: Build and Push
           uses: docker/build-push-action@v6
           with:
-            context: .
-            file: ./Dockerfile
+            context: ./backend
+            file: ./backend/Dockerfile
             push: true
             tags: ${{ steps.meta.outputs.tags }}
             cache-from: type=gha
             cache-to: type=gha,mode=max
   
   #prod-stage:
+#    defaults:
+#        run:
+ #           working-directory: ./backend
    # needs: publish-stage
    # runs-on: self-hosted
 

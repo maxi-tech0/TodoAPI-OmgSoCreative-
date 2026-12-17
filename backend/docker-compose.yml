@@ -6,7 +6,7 @@ services:
             context: .
             dockerfile: Dockerfile
         ports:
-            - "8080:8080" # Remove if you have ngnix or any other entry point
+            - "8080:8080"
         container_name: to_do_web_api
         depends_on:
             db:
