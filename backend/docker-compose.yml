@@ -53,7 +53,7 @@ services:
             - cache_data:/data
         container_name: cache_redis_container
         ports:
-            - "8001:8001" # Insight
+            - "127.0.0.1:8001:8001" # Insight
         healthcheck:
             test: ["CMD", "redis-cli","-a", "${REDIS_PASSWORD}", "ping"]
             interval: 5s
@@ -61,5 +61,5 @@ services:
             retries: 5
         restart: unless-stopped
 volumes:
-    db_data:    
+    db_data:
     cache_data:
