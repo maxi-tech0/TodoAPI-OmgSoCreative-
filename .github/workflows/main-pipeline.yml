@@ -40,9 +40,14 @@ jobs:
   backend:
     needs: changes
     if: needs.changes.outputs.backend == 'true'
+    permissions:
+      contents: read
+      packages: write
     uses: ./.github/workflows/backend-pipeline.yml
 
   frontend:
     needs: changes
     if: needs.changes.outputs.frontend == 'true'
+    permissions:
+      contents: read
     uses: ./.github/workflows/frontend-pipeline.yml
