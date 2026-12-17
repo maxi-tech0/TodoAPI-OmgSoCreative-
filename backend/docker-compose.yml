@@ -2,18 +2,13 @@
 services:
     crud_webapi:
         image: ${IMAGE_NAME:-crud_webapi}:${IMAGE_TAG:-local}
-        build:
-            context: .
-            dockerfile: Dockerfile
-        ports:
-            - "8080:8080"
-        container_name: to_do_web_api
         depends_on:
-            db:
-                condition: service_healthy
+            migration:
+                condition: service_completed_successfully
             cache:
                 condition: service_healthy
         environment:
+            ASPNETCORE_ENVIRONMENT: Production
             DB_CONNECTION: ${DB_CONNECTION}
             REDIS_CONNECTION: ${REDIS_CONNECTION}
             Jwt__Key: ${JWT_KEY}
@@ -25,6 +20,17 @@ services:
                     cpus: '0.50'
                     memory: 512M
         restart: unless-stopped
+    migration:
+        image: ${IMAGE_NAME:-crud_webapi}:${IMAGE_TAG:-local}
+        environment:
+            ASPNETCORE_ENVIRONMENT: Production
+            DB_CONNECTION: ${DB_CONNECTION} 
+        restart: no
+        entrypoint: ["./efbundle"]
+        command: ["--connection", "${DB_CONNECTION}"]
+        depends_on:
+            db:
+                condition: service_healthy
     db:
         image: postgres:17
         environment:
@@ -33,7 +39,6 @@ services:
             POSTGRES_DB: ToDoDB
         volumes:
             - db_data:/var/lib/postgresql/data
-        container_name: db_postgresql_container
         deploy:
             resources:
                 limits:
@@ -51,7 +56,6 @@ services:
             REDISINSIGHT_PASSWORD: ${REDIS_PASSWORD}
         volumes:
             - cache_data:/data
-        container_name: cache_redis_container
         ports:
             - "127.0.0.1:8001:8001" # Insight
         healthcheck:

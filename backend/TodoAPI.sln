@@ -18,7 +18,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_root", "_root", "{02EA681E
 		.dockerignore = .dockerignore
 		.env = .env
 		.env.ci = .env.ci
+		.env.dev = .env.dev
 		.gitignore = .gitignore
+		docker-compose-dev.yml = docker-compose-dev.yml
 		docker-compose.yml = docker-compose.yml
 		Dockerfile = Dockerfile
 	EndProjectSection
@@ -27,6 +29,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CICD", "CICD", "{5983E0DA-1
 	ProjectSection(SolutionItems) = preProject
 		..\.github\workflows\backend-pipeline.yml = ..\.github\workflows\backend-pipeline.yml
 		..\.github\workflows\main-pipeline.yml = ..\.github\workflows\main-pipeline.yml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{A3B5409F-237B-43F6-94F8-B12FD27F127D}"
+	ProjectSection(SolutionItems) = preProject
+		dev-exec.sh = dev-exec.sh
+		prod-exec.sh = prod-exec.sh
 	EndProjectSection
 EndProject
 Global
@@ -102,6 +110,9 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A3B5409F-237B-43F6-94F8-B12FD27F127D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {694B8B8F-2376-47B2-817D-2AEEE2F0920D}
