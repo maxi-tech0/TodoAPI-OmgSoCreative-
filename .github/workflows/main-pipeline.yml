@@ -29,20 +29,20 @@ jobs:
           filters: |
             backend:
               - 'backend/**'
-              - '.github/workflows/backend-ci.yml'
+              - '.github/workflows/backend-pipeline.yml'
               - '.github/workflows/ci.yml'
 
             frontend:
               - 'frontend/**'
-              - '.github/workflows/frontend-ci.yml'
+              - '.github/workflows/frontend-pipeline.yml'
               - '.github/workflows/ci.yml'
 
   backend:
     needs: changes
     if: needs.changes.outputs.backend == 'true'
-    uses: ./.github/workflows/backend-ci.yml
+    uses: ./.github/workflows/backend-pipeline.yml
 
   frontend:
     needs: changes
     if: needs.changes.outputs.frontend == 'true'
-    uses: ./.github/workflows/frontend-ci.yml
+    uses: ./.github/workflows/frontend-pipeline.yml
