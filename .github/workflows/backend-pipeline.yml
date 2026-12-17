@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 env:
-    IMAGE_NAME: ghcr.io/heckerman2281337/todoapi-omgsocreative
+    IMAGE_NAME: ghcr.io/maxi-tech0/todoapi-omgsocreative
     IMAGE_TAG: latest
 jobs:
   build-and-test:
@@ -126,4 +126,4 @@ jobs:
      # run: |
       #  docker compose pull \
        # docker compose up -d \
-        #ghcr.io/heckerman2281337/todoapi-omgsocreative:latest
+        #ghcr.io/maxi-tech0/todoapi-omgsocreative:latest
