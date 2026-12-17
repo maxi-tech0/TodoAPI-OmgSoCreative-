@@ -40,24 +40,24 @@ public class Program
             var app = builder.Build();
             Log.Information("App создан");
 
-            Log.Information("Запуск миграций");
-            await app.Services.ApplyMigrationsAsync();
-            Log.Information("Миграции завершены");
-
             app.UseMiddleware<ExceptionMiddleware>();
             Log.Information("ExceptionMiddleware OK");
             app.UseAuthentication();
             Log.Information("Authentication OK");
             app.UseAuthorization();
             Log.Information("Authorization OK");
-            app.UseSwagger();
-            Log.Information("Swagger OK");
-            app.UseSwaggerUI(c =>
+
+            if (app.Environment.IsDevelopment())
             {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "TodoAPI v1");
-                c.RoutePrefix = "swagger";
-            });
-            Log.Information("SwaggerUI OK");
+                app.UseSwagger();
+                Log.Information("Swagger OK");
+                app.UseSwaggerUI(c =>
+                {
+                    c.SwaggerEndpoint("/swagger/v1/swagger.json", "TodoAPI v1");
+                    c.RoutePrefix = "swagger";
+                });
+                Log.Information("SwaggerUI OK");
+            }
             app.MapControllers();
             Log.Information("Controllers mapped");
             Log.Information("Перед RunAsync");

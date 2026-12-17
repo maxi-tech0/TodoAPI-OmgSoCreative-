@@ -11,6 +11,14 @@ RUN dotnet restore TodoAPI.WebAPI/TodoAPI.WebAPI.csproj
 COPY . ./
 RUN dotnet publish TodoAPI.WebAPI/TodoAPI.WebAPI.csproj -c Release -o out
 
+RUN dotnet tool install --global dotnet-ef --version 9.0.0
+ENV PATH="${PATH}:/root/.dotnet/tools"
+RUN ASPNETCORE_ENVIRONMENT=Production dotnet ef migrations bundle \
+    --project TodoAPI.Infrastructure/TodoAPI.Infrastructure.csproj \
+    --startup-project TodoAPI.WebAPI/TodoAPI.WebAPI.csproj \
+    --self-contained --target-runtime linux-x64 \
+    --output out/efbundle
+
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 
 RUN apt-get update && \
