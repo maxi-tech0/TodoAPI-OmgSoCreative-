@@ -21,7 +21,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_root", "_root", "{02EA681E
 		.gitignore = .gitignore
 		docker-compose.yml = docker-compose.yml
 		Dockerfile = Dockerfile
-		.github\workflows\pipeline.yml = .github\workflows\pipeline.yml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CICD", "CICD", "{5983E0DA-158B-4796-BADA-3396B23FB93A}"
+	ProjectSection(SolutionItems) = preProject
+		..\.github\workflows\backend-pipeline.yml = ..\.github\workflows\backend-pipeline.yml
+		..\.github\workflows\main-pipeline.yml = ..\.github\workflows\main-pipeline.yml
 	EndProjectSection
 EndProject
 Global

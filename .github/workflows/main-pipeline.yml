@@ -1,0 +1,53 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: read
+
+    outputs:
+      backend: ${{ steps.check_changes.outputs.backend }}
+      frontend: ${{ steps.check_changes.outputs.frontend }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect changed files
+        uses: dorny/paths-filter@v3
+        id: check_changes
+        with:
+          filters: |
+            backend:
+              - 'backend/**'
+              - '.github/workflows/backend-pipeline.yml'
+              - '.github/workflows/ci.yml'
+
+            frontend:
+              - 'frontend/**'
+              - '.github/workflows/frontend-pipeline.yml'
+              - '.github/workflows/ci.yml'
+
+  backend:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/backend-pipeline.yml
+
+  frontend:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/frontend-pipeline.yml
