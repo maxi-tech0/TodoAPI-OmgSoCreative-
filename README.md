@@ -57,3 +57,7 @@ dotnet watch run
 | POST | `/User/login` | No | Log in and receive tokens |
 | POST | `/User/refresh` | No | Refresh the access token |
 | POST | `/User/logout` | Yes | Log out
+| GET | `/Task` | Yes | Get all tasks |
+| POST | `/Task` | Yes | Create a new task |
+| PATCH | `/Task/{id}` | Yes | Update a task |
+| DELETE | `/Task/{id}` | Yes | Delete a task |
